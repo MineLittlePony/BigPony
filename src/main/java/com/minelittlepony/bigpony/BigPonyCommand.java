@@ -11,8 +11,6 @@ import com.minelittlepony.bigpony.data.EntityScale;
 import com.minelittlepony.bigpony.network.ConsentPacket;
 import com.minelittlepony.bigpony.network.InteractionManager;
 import com.mojang.brigadier.arguments.ArgumentType;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 
@@ -20,7 +18,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.FloatArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -119,7 +119,7 @@ public class BigPonyCommand {
         private final ScalingArgType<?> type;
 
         ScaleArg(Function<EntityScale, Float> valueGetter, BiFunction<EntityScale, Float, EntityScale> valueUpdater) {
-            this(new ScalingArgType<>(valueGetter, valueUpdater, () -> FloatArgumentType.floatArg(0)));
+            this(new ScalingArgType<>(valueGetter, valueUpdater, () -> FloatArgument.floatArg(0)));
         }
 
         ScaleArg(ScalingArgType<?> type) {
@@ -180,12 +180,12 @@ public class BigPonyCommand {
     }
 
     public enum Setting {
-        MIN_SCALE("minScalingMultiplier", () -> FloatArgumentType.floatArg(0)),
-        MAX_SCALE("maxScalingMultiplier", () -> FloatArgumentType.floatArg(0)),
-        ALLOW_HITBOX_CHANGES("allowHitboxChanges", BoolArgumentType::bool),
-        ALLOW_CAMERA_CHANGES("allowCameraChanges", BoolArgumentType::bool),
-        ALLOW_FREEFORM_RESIZING("allowFreeformResizing", BoolArgumentType::bool),
-        LOG_NETWORK_EVENTS("logNetworkEvents", BoolArgumentType::bool);
+        MIN_SCALE("minScalingMultiplier", () -> FloatArgument.floatArg(0)),
+        MAX_SCALE("maxScalingMultiplier", () -> FloatArgument.floatArg(0)),
+        ALLOW_HITBOX_CHANGES("allowHitboxChanges", BooleanArgument::bool),
+        ALLOW_CAMERA_CHANGES("allowCameraChanges", BooleanArgument::bool),
+        ALLOW_FREEFORM_RESIZING("allowFreeformResizing", BooleanArgument::bool),
+        LOG_NETWORK_EVENTS("logNetworkEvents", BooleanArgument::bool);
 
         private final String name = name().toLowerCase(Locale.ROOT);
         private final String settingName;
