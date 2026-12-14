@@ -17,6 +17,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -28,8 +29,8 @@ import net.minecraft.world.level.gamerules.GameRules;
 public class BigPonyCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> create() {
         return Commands.literal("bigpony")
-                .then(config().requires(Commands.hasPermission(Commands.LEVEL_ADMINS)))
-                .then(scale().requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)));
+                .then(config().requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS)))
+                .then(scale().requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)));
     }
 
     static LiteralArgumentBuilder<CommandSourceStack> config() {

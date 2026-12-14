@@ -219,9 +219,9 @@ public class GuiBigSettings extends GameGui {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(context, mouseX, mouseY, partialTicks);
-        content.extractRenderState(context, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
+        content.extractRenderState(context);
     }
 
     @Override

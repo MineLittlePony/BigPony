@@ -9,7 +9,6 @@ import com.minelittlepony.bigpony.BigPonyConfig;
 import com.minelittlepony.bigpony.Scaling;
 
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
 public class InteractionManager {
@@ -63,7 +62,7 @@ public class InteractionManager {
     }
 
     public float getClamped(float value) {
-        return Mth.clamp(value, getMinMultiplier(), getMaxMultiplier());
+        return Math.clamp(value, getMinMultiplier(), getMaxMultiplier());
     }
 
     public long getLastSettingsUpdateTime() {
